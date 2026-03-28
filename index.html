@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Multiplication Table Range</title>
+
+<style>
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* container */
+.box{
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    width: 350px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+
+h2{
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+
+input{
+    width: 93%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+
+button{
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #4facfe;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover{
+    background: #007bff;
+}
+
+
+#output{
+    margin-top: 20px;
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 14px;
+}
+
+
+#output h3{
+    margin: 10px 0 5px;
+    color: #007bff;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Multiplication Table</h2>
+
+<input type="number" id="value1" placeholder="Start number">
+<input type="number" id="value2" placeholder="End number">
+
+<button onclick="runTable()">Run</button>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+
+function runTable(){
+
+    let start = document.getElementById("value1").value;
+    let end = document.getElementById("value2").value;
+    let output = document.getElementById("output");
+
+    output.innerHTML = "";
+
+    start = Number(start);
+    end = Number(end);
+
+    if(isNaN(start) || isNaN(end)){
+        output.innerHTML = "Please enter a valid number";
+    }
+    else if(start <= 0 || end <= 0){
+        output.innerHTML = "Numbers must be greater than 0";
+    }
+    else if(start > end){
+        output.innerHTML = "Start number must be less than end number";
+    }
+    else{
+
+        for(let i = start; i <= end; i++){
+
+            output.innerHTML += `<h3>Table of ${i}</h3>`;
+
+            for(let j = 1; j <= 12; j++){
+                output.innerHTML += `${i} x ${j} = ${i * j} <br>`;
+            }
+
+            output.innerHTML += "<br>";
+        }
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
